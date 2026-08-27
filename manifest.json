@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "dimapanov.nvidia",
+  "name": "NVIDIA GPU",
+  "version": "1.0.0",
+  "author": "dimapanov",
+  "description": "GPU utilization, memory and temperature from nvidia-smi",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "NVIDIA GPU",
+    "description": "GPU utilization, memory and temperature from nvidia-smi",
+    "category": "System",
+    "aliases": [
+      "gpu",
+      "nvidia",
+      "cuda"
+    ],
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
