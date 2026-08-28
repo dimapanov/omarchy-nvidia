@@ -18,7 +18,9 @@ Panel {
   property real powerDraw: 0  // W
   property real powerLimit: 0 // W
   property int clock: 0       // MHz
+  property int clockMax: 0    // MHz
 
+  readonly property bool powerSupported: powerLimit > 0
   readonly property int memPercent: memTotal > 0 ? Math.round(memUsed / memTotal * 100) : 0
 
   function refresh() {
@@ -50,7 +52,7 @@ Panel {
   Process {
     id: queryProc
     command: ["nvidia-smi",
-      "--query-gpu=name,utilization.gpu,memory.used,memory.total,temperature.gpu,power.draw,power.limit,clocks.current.graphics",
+      "--query-gpu=name,utilization.gpu,memory.used,memory.total,temperature.gpu,power.draw,power.limit,clocks.current.graphics,clocks.max.graphics",
       "--format=csv,noheader,nounits"]
     stdout: StdioCollector {
       waitForEnd: true
@@ -72,6 +74,7 @@ Panel {
         root.powerDraw = root.parseNumber(parts[5])
         root.powerLimit = root.parseNumber(parts[6])
         root.clock = Math.round(root.parseNumber(parts[7]))
+        root.clockMax = Math.round(root.parseNumber(parts[8]))
       }
     }
   }
@@ -191,12 +194,19 @@ Panel {
           fontFamily: root.bar.fontFamily
         }
 
-        // ---------- Power ----------
+        // ---------- Power, or clock where the GPU reports no power telemetry --
+        // GP10x parts such as the MX150 return [N/A] for power.draw and
+        // power.limit, which parses to 0 and leaves a permanently empty 0 W
+        // meter. Fall back to the core clock, which those parts do report.
         MeterRow {
           width: parent.width
-          label: "POWER"
-          fraction: root.powerLimit > 0 ? Math.max(0, Math.min(1, root.powerDraw / root.powerLimit)) : 0
-          valueText: root.powerDraw.toFixed(0) + (root.powerLimit > 0 ? " / " + root.powerLimit.toFixed(0) + " W" : " W")
+          label: root.powerSupported ? "POWER" : "CORE CLOCK"
+          fraction: root.powerSupported
+            ? Math.max(0, Math.min(1, root.powerDraw / root.powerLimit))
+            : (root.clockMax > 0 ? Math.max(0, Math.min(1, root.clock / root.clockMax)) : 0)
+          valueText: root.powerSupported
+            ? root.powerDraw.toFixed(0) + " / " + root.powerLimit.toFixed(0) + " W"
+            : root.clock + (root.clockMax > 0 ? " / " + root.clockMax + " MHz" : " MHz")
           foreground: root.bar.foreground
           fontFamily: root.bar.fontFamily
         }
