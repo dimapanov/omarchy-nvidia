@@ -22,6 +22,8 @@ On a machine that also has a second (non-NVIDIA) display device, the widget adds
 an at-a-glance answer to "is the discrete card actually doing anything right
 now?" — the question PRIME render offload otherwise leaves invisible:
 
+![Bar glyph asleep and rendering](docs/bar-states.png)
+
 - **The bar glyph dims** while the card is asleep, and turns the theme's urgent
   colour with a slow breathing pulse while it is rendering.
 - **ACTIVE RENDERER** — two pills naming both GPUs, the live one lit.
@@ -31,6 +33,8 @@ now?" — the question PRIME render offload otherwise leaves invisible:
   restarting the session. Already-running apps and the compositor keep the GPU
   they started on. `AUTO` forces nothing: Linux has no per-application
   arbitration, so each app picks for itself.
+
+![Panel asleep and rendering](docs/panel-states.png)
 
 Detecting whether the card is busy uses three signals, because none is reliable
 alone: `--query-compute-apps` does not list OpenGL clients, `utilization.gpu`
