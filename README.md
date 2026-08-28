@@ -49,3 +49,7 @@ omarchy bar move dimapanov.nvidia --section left
 ## License
 
 MIT
+
+## Preview
+
+![NVIDIA GPU widget](preview.png)
