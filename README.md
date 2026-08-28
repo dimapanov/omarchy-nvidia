@@ -22,13 +22,13 @@ A lightweight Omarchy shell bar widget that shows NVIDIA GPU stats straight from
 ## Install
 
 ```bash
-omarchy plugin add https://github.com/hidimapanov/omarchy-nvidia --enable
+omarchy plugin add https://github.com/dimapanov/omarchy-nvidia --enable
 ```
 
 or clone manually:
 
 ```bash
-git clone https://github.com/hidimapanov/omarchy-nvidia ~/.config/omarchy/plugins/dimapanov.nvidia
+git clone https://github.com/dimapanov/omarchy-nvidia ~/.config/omarchy/plugins/dimapanov.nvidia
 omarchy plugin enable dimapanov.nvidia
 ```
 
